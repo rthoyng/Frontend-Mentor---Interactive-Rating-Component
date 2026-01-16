@@ -1,0 +1,208 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    --color-orange:  hsl(25, 97%, 53%);
+    --color-white: #fff;
+    --color-grey1: hsl(217, 12%, 63%);
+    --color-grey2: hsl(213, 19%, 18%);
+    --color-grey2b: #272d38;
+    --color-grey3:  hsl(216, 12%, 8%);
+    font-family: "overpass", serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    background-color: #141519;
+    position: relative;
+    width: 100%;
+}
+
+h1 {
+    font-size: 1.6rem;
+}
+
+.container, .popup {
+    background: #1b222c;
+    width: 375px;
+    height: 375px;
+    color:  var(--color-white);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: 100px ;
+}
+
+.container span {
+    background: var(--color-grey2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+}
+
+.container img {
+    opacity: 1;
+    width: 30%;
+}
+
+.container h1, .popup-bottom h1 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.overpass {
+  font-family: "Overpass", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+p {
+    font-size: 15px;
+    color: var(--color-grey1);
+    line-height: 24px;
+}
+
+.container-rating {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.container-rating span {
+    cursor: pointer;
+    color: var(--color-grey1);
+}
+
+.rating-btn {
+    background: var(--color-grey2);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+}
+
+.rating-btn:hover {
+    color: var(--color-white);
+    background-color: var(--color-orange); 
+}
+
+.rating-btn.active {
+    color: var(--color-grey3);
+    background-color: var(--color-white);
+}
+
+
+.btn-submit {
+    width:  100%;
+    height: 40px;
+    text-transform: uppercase;
+    border-radius: 30px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    background: var(--color-orange);
+    color: var(--color-grey3);
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-family: "overpass";
+    transition: .3s ease-in-out;
+}
+
+.btn-submit:hover {
+    color: var(--color-grey3);
+    background-color: var(--color-white);
+}
+
+/* ASIDE - popup */
+
+.popup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transition: all .3s ease-in;
+    transform: translate(-50%, calc(-50% + 200px));
+}
+.popup.rise {
+    position: absolute;
+    left: 50%;
+    top: 35%;
+    opacity: 1;
+     transform: translate(-50%, -50%);
+     
+}
+
+
+.popup-top, .popup-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popup-top span {
+    background: var(--color-grey2);
+    color: var(--color-orange);
+    border-radius: 50px;
+    height: 30px;
+    width: 120%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-top img {
+    width: 100%;
+    margin-bottom: 20px ;
+}
+
+.popup-bottom p {
+    text-align: center;
+}
+
+/* Warning */
+
+.warning {
+    align-items: center;
+    color: var(--color-orange);
+    opacity: 0;
+    display: flex;
+    transition: opacity .3s ease; 
+}
+
+.warning.display {
+    opacity: 1;
+    animation: flashWarning .5s 3; 
+}
+
+@keyframes flashWarning {
+    0%{
+        color: var(--color-white);
+    }
+    100%{
+        color: var(--color-orange);
+    }
+    
+}
+
+.material-symbols-outlined {
+margin-right: 10px;
+font-size: 15px;
+}
